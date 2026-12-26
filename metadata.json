@@ -1,0 +1,6 @@
+{
+  "name": "A Little World for Akansha",
+  "description": "Seven little adventures, a thousand little reasons to smile. An interactive fairytale storybook and mini-game collection made for Akansha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
