@@ -7,4 +7,7 @@ export const STORYBOOK_ASSETS = {
   cupidBg: '/src/assets/images/chapter_cupid_sky_1798292683358.jpg',
   iceCreamBg: '/src/assets/images/chapter_icecream_bg_1798292682872.jpg',
   starlightBg: '/src/assets/images/chapter_starlight_sky_1798292680891.jpg',
+  fireflyBg: '/src/assets/images/chapter_firefly_garden_1798293442674.jpg',
+  memoryBg: '/src/assets/images/chapter_memory_bg_1798293443577.jpg',
+  secretLockBg: '/src/assets/images/chapter_secret_lock_bg_1798293442862.jpg',
 } as const;

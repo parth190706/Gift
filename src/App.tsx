@@ -49,6 +49,16 @@ export default function App() {
     }
   };
 
+  const isDarkTheme =
+    currentChapter.theme === 'starlight' ||
+    currentChapter.theme === 'midnight' ||
+    currentChapter.theme === 'treasure';
+
+  const hideFooterNav =
+    currentChapter.id === 'prologue' ||
+    currentChapter.id === 'final-lock' ||
+    currentChapter.id === 'final-letter';
+
   return (
     <StorybookLayout
       chapters={chapters}
@@ -68,11 +78,12 @@ export default function App() {
             savedResult={results[currentChapter.id]}
             onComplete={handleComplete}
             onNext={handleNext}
+            onReturnToOverview={() => handleSelectChapter(chapters[0].id)}
             playSfx={sound}
           />
 
-          {/* Show subtle footer chapter bar on Chapters 1–4 (Prologue stays clean & focused) */}
-          {currentChapter.id !== 'prologue' && (
+          {/* Show subtle footer chapter bar on Chapters 1–7 */}
+          {!hideFooterNav && (
             <ChapterNavigation
               prevChapter={prevChapter}
               nextChapter={nextChapter}
@@ -82,7 +93,7 @@ export default function App() {
                 sound.playPageTurn();
                 handleNext();
               }}
-              darkSurface={currentChapter.theme === 'starlight'}
+              darkSurface={isDarkTheme}
             />
           )}
         </div>

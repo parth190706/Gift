@@ -88,6 +88,10 @@ export const WHEEL_SEGMENTS: WheelSegment[] = [
   },
 ];
 
+/**
+ * Central completion messages for all seven chapters.
+ * Edit any chapter's reveal headline or paragraph copy right here.
+ */
 export const CHAPTER_MESSAGES: Record<string, ChapterMessageContent> = {
   'chapter-1': {
     headline: 'Looks like the universe has something to say...',
@@ -113,11 +117,47 @@ export const CHAPTER_MESSAGES: Record<string, ChapterMessageContent> = {
       'Some people have this beautiful way of making ordinary moments feel special. Never underestimate the magic you bring into people’s lives.',
     ],
   },
+  'chapter-5': {
+    headline: 'Look at that... all the little pieces found their way home.',
+    paragraphs: [
+      "Maybe that's what makes little moments so beautiful. It's never about everything being perfect. Sometimes it's just about finding happiness in the little pieces.",
+    ],
+  },
+  'chapter-6': {
+    headline: 'Achievement unlocked: Keeper of Little Wonders!',
+    paragraphs: [
+      'I hope you never lose that little spark inside you. The world has enough ordinary things already. Keep being wonderfully, unapologetically you.',
+    ],
+  },
+  'chapter-7': {
+    headline: 'Well, well... someone has a pretty good memory!',
+    paragraphs: [
+      "And that's the end of our little adventures. Seven games, seven little surprises, and one last secret waiting to be discovered.",
+    ],
+  },
+};
+
+export const SECRET_LOCK_COPY = {
+  leadIn: 'Some little secrets are worth unlocking.',
+  hints: [
+    "It's a little word that starts with A...",
+    "Three letters. That's all you need.",
+  ],
+  wrongFeedback: 'Not quite, little detective!',
+  unlockButton: 'Unlock Secret ♡',
+};
+
+export const LOVE_LETTER_COPY = {
+  heading: `For ${personalization.recipientName}, with a little extra love ♡`,
+  endingLine1: "And that's how our little story ends...",
+  endingLine2: 'But the best little moments are the ones we carry with us.',
+  replayButton: 'Read It Again ♡',
+  backButton: 'Back to Our Little World',
 };
 
 export const PART_ONE_BOOKMARK = {
   title: 'A Bookmark in the Story',
   message:
     `You made it through the first four chapters, ${personalization.recipientName}. Keep this little world safe — the next chapters and a secret letter are waiting just beyond this page.`,
-  note: 'Chapters 5–7 and the final lock can be turned to right here once added.',
+  note: 'Turn the page to continue into Chapter 5.',
 };

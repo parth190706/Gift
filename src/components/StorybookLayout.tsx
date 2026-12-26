@@ -29,11 +29,18 @@ export function StorybookLayout({
 }: StorybookLayoutProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
-  const darkSurface = currentChapter.theme === 'starlight';
+  const darkSurface =
+    currentChapter.theme === 'starlight' ||
+    currentChapter.theme === 'midnight' ||
+    currentChapter.theme === 'treasure';
 
   const bgFallback =
     currentChapter.theme === 'starlight'
       ? 'bg-[#2C1F3B] text-[#FFF8ED]'
+      : currentChapter.theme === 'midnight'
+      ? 'bg-[#1E142D] text-[#FFF8ED]'
+      : currentChapter.theme === 'treasure'
+      ? 'bg-[#3A2034] text-[#FFF8ED]'
       : currentChapter.theme === 'strawberry'
       ? 'bg-[#FFF3F6] text-[#3E2A3F]'
       : 'bg-[#FFF8ED] text-[#3E2A3F]';
@@ -51,14 +58,32 @@ export function StorybookLayout({
         />
       )}
 
-      {/* Subtle readability wash for light chapters or center vignette for starlight */}
-      {darkSurface ? (
+      {/* Subtle readability wash for light chapters or vignette for dark chapters */}
+      {currentChapter.theme === 'starlight' ? (
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0"
           style={{
             background:
               'radial-gradient(ellipse at 50% 48%, rgba(44,31,59,0.94) 0%, rgba(44,31,59,0.72) 40%, rgba(44,31,59,0.28) 78%)',
+          }}
+        />
+      ) : currentChapter.theme === 'treasure' ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 44%, rgba(74,41,69,0.52) 0%, rgba(56,28,50,0.74) 55%, rgba(36,18,34,0.88) 100%)',
+          }}
+        />
+      ) : currentChapter.theme === 'midnight' ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(28,18,46,0.48) 0%, rgba(28,18,46,0.26) 50%, rgba(24,14,38,0.52) 100%)',
           }}
         />
       ) : (
@@ -230,7 +255,7 @@ export function StorybookLayout({
           <span>{personalization.tagline}</span>
           <span className="mx-2" aria-hidden="true">·</span>
           <span>
-            Progress: {completedIds.length} / {personalization.totalPlannedChapters + 1}
+            Progress: {completedIds.length} / {chapters.length}
           </span>
           {completedIds.length > 0 && (
             <>
